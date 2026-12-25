@@ -62,15 +62,13 @@ The Laravel framework is open-sourced software licensed under the [MIT license](
 
 Aplikasi ini adalah Laravel, jadi Vercel harus menjalankannya sebagai container, bukan sebagai situs Vite statis. Konfigurasi container ada di `vercel.json`, `Dockerfile.vercel`, dan `Caddyfile`; biarkan root directory Vercel menunjuk ke root repository dan hapus override Build Command atau Output Directory Vite di pengaturan proyek jika ada.
 
-Tambahkan environment variables berikut di pengaturan proyek Vercel:
+Untuk menampilkan halaman depan sebagai portofolio, database tidak diperlukan. Halaman depan menggunakan contoh layanan statis ketika data database tidak tersedia. Tambahkan `APP_KEY` (dibuat dengan `php artisan key:generate --show`) dan `APP_URL` di pengaturan proyek Vercel.
 
-- `APP_KEY`: buat dengan `php artisan key:generate --show`.
-- `APP_URL`: URL deployment atau domain produksi.
-- `DB_CONNECTION=mysql`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, dan `DB_PASSWORD`: kredensial MySQL eksternal. Basis data harus dapat diakses dari Vercel.
-
-Jangan commit file `.env` atau kredensial database. Setelah database tersedia, jalankan migrasi dan isi data layanan satu kali dari lingkungan yang dapat mengakses database:
+Booking pickup, status pesanan, dan area admin tetap membutuhkan MySQL eksternal. Jika ingin mengaktifkan fitur tersebut, tambahkan `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, dan `DB_PASSWORD` sebagai environment variables Vercel, lalu jalankan migrasi dan isi data layanan satu kali dari lingkungan yang dapat mengakses database:
 
 ```sh
 php artisan migrate --force
 php artisan db:seed --class=LayananSeeder --force
 ```
+
+Jangan commit file `.env` atau kredensial database.

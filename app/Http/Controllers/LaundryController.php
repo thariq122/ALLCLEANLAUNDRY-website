@@ -11,9 +11,7 @@ class LaundryController extends Controller
     // 1. TAMPILAN HALAMAN DEPAN
     public function halamanDepan()
     {
-        $daftarLayanan = DB::table('layanans')->orderBy('kategori', 'asc')->get();
-
-        return view('halaman_depan', compact('daftarLayanan'));
+        return view('halaman_depan');
     }
 
     // 2. PROSES CEK STATUS PESANAN UNTUK PELANGGAN

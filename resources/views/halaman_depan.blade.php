@@ -458,15 +458,16 @@
                     @php
                         $allLayanan = collect($daftarLayanan ?? []);
                         if ($allLayanan->isEmpty()) {
-                            $allLayanan = collect(range(1, 16))->map(function($i) {
-                                return (object)[
-                                    'nama_layanan' => 'Layanan ' . $i,
-                                    'deskripsi' => 'Layanan laundry profesional pilihan ke-' . $i,
-                                    'harga' => 8000 + ($i * 500),
-                                    'jenis_satuan' => 'Kg',
-                                    'kategori' => $i === 1 ? 'Reguler' : 'Lainnya'
-                                ];
-                            });
+                            $allLayanan = collect([
+                                ['nama_layanan' => 'Cuci Kering Lipat', 'deskripsi' => 'Pakaian bersih dan terlipat rapi.', 'harga' => 5000, 'jenis_satuan' => 'Kg', 'kategori' => 'Reguler'],
+                                ['nama_layanan' => 'Cuci Kering Setrika', 'deskripsi' => 'Pakaian dicuci bersih dan siap dipakai.', 'harga' => 8000, 'jenis_satuan' => 'Kg', 'kategori' => 'Reguler'],
+                                ['nama_layanan' => 'Setrika Express', 'deskripsi' => 'Setrika cepat untuk kebutuhan mendesak.', 'harga' => 9000, 'jenis_satuan' => 'Kg', 'kategori' => 'Express'],
+                                ['nama_layanan' => 'Cuci Setrika Express', 'deskripsi' => 'Paket cuci dan setrika dengan layanan express.', 'harga' => 13000, 'jenis_satuan' => 'Kg', 'kategori' => 'Express'],
+                                ['nama_layanan' => 'Satuan Kaos', 'deskripsi' => 'Perawatan khusus untuk pakaian satuan.', 'harga' => 8000, 'jenis_satuan' => 'Pcs', 'kategori' => 'Satuan'],
+                                ['nama_layanan' => 'Satuan Jaket', 'deskripsi' => 'Jaket dibersihkan dengan penanganan khusus.', 'harga' => 17000, 'jenis_satuan' => 'Pcs', 'kategori' => 'Satuan'],
+                                ['nama_layanan' => 'Bedcover Single', 'deskripsi' => 'Bedcover bersih dan segar untuk istirahat nyaman.', 'harga' => 25000, 'jenis_satuan' => 'Pcs', 'kategori' => 'Perlengkapan'],
+                                ['nama_layanan' => 'Sprei Set', 'deskripsi' => 'Cucian sprei set bersih dan wangi.', 'harga' => 10000, 'jenis_satuan' => 'Set', 'kategori' => 'Perlengkapan'],
+                            ])->map(fn ($layanan) => (object) $layanan);
                         }
                         // Chunk into groups of 4 items per slide (total 4 slides = 16 items max)
                         $chunks = $allLayanan->take(16)->chunk(4);
