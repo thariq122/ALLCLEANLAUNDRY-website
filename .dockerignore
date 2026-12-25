@@ -11,6 +11,7 @@ Dockerfile
 
 # Node
 node_modules
+vendor
 npm-debug.log
 
 # Laravel cache & logs (akan di-generate ulang di container)
@@ -20,6 +21,7 @@ npm-debug.log
 /storage/framework/cache
 /storage/framework/sessions
 /storage/framework/views
+/database/*.sqlite
 
 # Environment files (gunakan env variable saat runtime)
 .env
